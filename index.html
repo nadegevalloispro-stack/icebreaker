@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stand up if...</title>
+  <style>
+    :root {
+      --bg1: #e3f2fd;
+      --bg2: #f0f7ff;
+      --accent: #2563eb;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      text-align: center;
+      color: #0f172a;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 28px 32px 32px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin: 4px 0 4px;
+    }
+    #question {
+      font-size: 1.7rem;
+      margin: 24px 0 28px;
+      line-height: 1.4;
+    }
+    button {
+      padding: 10px 24px;
+      font-size: 1rem;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--accent);
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    button:active {
+      transform: translateY(1px);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Stand up if...</h1>
+
+    <div id="question">✨ Stand up if you're ready to start.</div>
+
+    <button id="nextBtn">
+      <span>New question</span>
+      <span>🎲</span>
+    </button>
+  </div>
+
+  <script>
+    const questions = [
+      "you live in Rennes.",
+      "you moved here from another city.",
+      "you speak more than two languages.",
+      "you have already been part of a student association.",
+      "you already had a student job.",
+      "you have done any kind of sales before (shop, phone, online, etc.).",
+      "you enjoy public speaking.",
+      "you are interested in entrepreneurship.",
+      "you would like to work abroad one day.",
+      "you would like to work on sponsorships or partnerships for an association.",
+      "you are interested in communication or social media.",
+      "you like organizing events.",
+      "you feel more introvert than extrovert.",
+      "you consider yourself very organized.",
+      "you are a total morning person 🌅.",
+      "you only start functioning after 10:00 ☕.",
+      "you hit snooze at least twice every morning 😴.",
+      "you'd choose tea over coffee any day 🍵.",
+      "you can't live without coffee ☕.",
+      "you'd rather cook at home than eat out 🍝.",
+      "you get more energy from being around a lot of people 🤩.",
+      "your desk is always perfectly tidy 🧹.",
+      "your desk is 'organized chaos' but you understand it 😂.",
+      "you are usually early to appointments ⏰.",
+      "you are usually 5 minutes late but you try your best 🏃.",
+      "you have already negotiated a discount in a shop 🛍️.",
+      "you prefer sending messages instead of calling people 📱.",
+      "you actually like phone calls 🤙.",
+      "you would rather persuade with data than with emotions 📊.",
+      "you think body language is more important than words in a negotiation 🧠.",
+      "you enjoy convincing friends which movie or restaurant to choose 🎬.",
+      "you prefer leading a project to supporting in the background 🧭.",
+      "you love working in small teams more than alone 👥.",
+      "you'd choose events and logistics over content and design 📦.",
+      "you'd choose social media and communication over finance and admin 📣.",
+      "you like planning and making checklists ✅.",
+      "you like improvising and deciding last minute 🎭.",
+      "you prefer beach holidays to city trips 🏖️.",
+      "you'd rather watch a series than a movie 📺.",
+      "you are team dogs 🐶.",
+      "you are team cats 🐱.",
+      "you'd rather have unlimited pizza than unlimited dessert 🍕.",
+      "you'd choose being able to fly rather than being invisible 🕊️."
+    ];
+
+    const questionEl = document.getElementById("question");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function getRandomQuestion() {
+      const index = Math.floor(Math.random() * questions.length);
+      questionEl.textContent = "✨ Stand up if " + questions[index];
+    }
+
+    nextBtn.addEventListener("click", getRandomQuestion);
+    getRandomQuestion();
+  </script>
+</body>
+</html>
